@@ -1,0 +1,26 @@
+BIBLIA DOS COMPLEXOS: https://en.cppreference.com/w/c/numeric/complex.html
+
+Vamos ter 8 arrays
+
+complexos[]
+
+reaisA[],reaisB[]
+imgsA[], imgsB[]
+
+reaisResultados[]
+imgsResultados[]
+
+resultadosComplexos[]
+
+tirar a parte real de complexos e guardar em reais A
+tirar a parte real de complexos e guardar em reais B
+
+somar reaisA[i] com reaisB[i] e guardar em reaisResultados[i] 
+
+
+tirar a parte imaginária de complexos e guardar em imaginários A
+tirar a parte imaginária de complexos e guardar em imaginários B
+
+somar imgsA[i] com imgsB[i] e guardar em imgsResultados[i]
+
+dps voltar a juntar reaisResultados[i] com imgsResultados[i] em resultadosComplexos[]

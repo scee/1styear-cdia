@@ -1,0 +1,347 @@
+#include <stdio.h>  
+#include <math.h>
+#include <string.h>
+#include <locale.h>
+#include <time.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+typedef struct {
+    int numero;
+    char nome[60];
+    float nota;
+} DADOS;
+
+void lerNumeroENome(DADOS t[100],int *n){
+    int na = 0;
+    char op = 'n';
+    do{
+        printf("Numero? ");
+        scanf("%d",&t[na].numero);
+        fflush(stdin);
+        printf("Nome? ");
+        gets(t[na].nome);
+        t[na].nota = -1;    // Nota NAO atribuida
+        na++;
+        printf("Continuar (s/n)? ");
+        scanf("%c",&op);
+    }while (op=='s');
+    *n = na;
+}
+
+void verDadosAlunos(DADOS t[100],int n){
+    for (int i=0;i<n;i++){
+        printf("%8d - %-20s : Nota = ",t[i].numero,t[i].nome);
+        if (t[i].nota<0) printf("NAO Atribuida\n");
+        else printf("%.1f\n",t[i].nota);
+    }
+}
+
+void lerNotasAlunos(DADOS t[100],int n){
+    for (int i=0;i<n;i++){
+        do{
+            printf("%d - %s Nota? ", t[i].numero,t[i].nome);
+            scanf("%f",&t[i].nota);
+            if ((t[i].nota<0)||(t[i].nota>20)){
+                printf("Nota Incorreta\n");
+            }
+        }while((t[i].nota<0)||(t[i].nota>20));
+    }
+}
+
+void ordenarPorNome(DADOS t[100],int n){
+    for (int i=0;i<n-1;i++){
+        for (int j=i+1;j<n;j++){
+            if (strcmp(t[i].nome,t[j].nome)>0){
+                DADOS aux = t[i];
+                t[i] = t[j];
+                t[j] = aux;
+            }
+        }
+    }
+
+    for (int i=0;i<n;i++){
+        printf("%8d - %-20s : Nota = ",t[i].numero,t[i].nome);
+        if (t[i].nota<0) printf("NAO Atribuida\n");
+        else printf("%.1f\n",t[i].nota);
+    }
+    
+}
+
+void ordenarPorNumero(DADOS t[100], int n){
+    for (int i=0;i<n-1;i++){
+        for (int j=i+1;j<n;j++){
+            if (t[i].numero > t[j].numero){
+                DADOS aux = t[i];
+                t[i] = t[j];
+                t[j] = aux;
+            }
+        }
+    }
+    for (int i=0;i<n;i++){
+        printf("%8d - %-20s : Nota = ",t[i].numero,t[i].nome);
+        if (t[i].nota<0) printf("NAO Atribuida\n");
+        else printf("%.1f\n",t[i].nota);
+    }
+}
+
+void mediadenotas(DADOS t[100], int n){
+    float s=0, media, somadeaprovados=0, p=0, pct;
+    int j; 
+
+    for(int i=0; i<n ; i++){
+        s=s+t[i].nota;
+    }
+
+    media=s/n;
+
+    for(int i=0; i<n ; i++){
+        if( t[i].nota >= 9.5){
+            somadeaprovados=somadeaprovados+1;
+        }
+    }
+
+    p=somadeaprovados/100;
+    //pct=p*100;
+
+    printf("A media das notas e: %.2f ",media);
+    printf("Percentagem de aprovados: %.2f %%",p);
+
+}
+
+void searchnotas(DADOS t[100], int n){
+    float s, media, v, vn;
+    float nota[100];
+    int j=0;
+
+    vn=0;
+
+    printf("\nValor a verificar: ");
+    scanf("%f", &v);
+
+    for(int i=0; i<n ; i++){
+        if(v<t[i].nota){
+            vn=vn+1;
+
+            nota[j]= t[i].nota;
+            j=j+1;
+        }
+    }
+
+    printf("\nExistem %.1f notas maiores que %.1f", vn, v);
+
+    printf("As notas que sao maiores sao:\n");
+    for(int i=0; i<vn ; i++){
+        printf("\nNota %d: %.1f",i+1, nota[i]);
+    }
+
+    
+
+}
+
+void searchnotasintervalo(DADOS t[100], int n){
+    int min, max, v;
+    float nota[100];
+
+    printf("\nValor Minimo do Intervalo: ");
+    scanf("%f", &min);
+
+    printf("\nValor Maximo do Intervalo: ");
+    scanf("%f", &max);
+
+    for(int i=0; i<n ; i++){
+        if(t[i].nota>=min || t[i].nota<=max){
+            v=v+1;
+            nota[i]= t[i].nota;
+        }
+    }
+
+    printf("\nExistem %.1f notas no intervalo [%1.f-%.1f]", v, min, max);
+
+    printf("As notas que estao no intervalo sao:\n");
+    for(int i=0; i<n ; i++){
+        printf("\nNota %d: %.1f",i+1, nota[i]);
+    }
+
+
+}
+
+
+//DADOS t[100], int n
+int EX85(){
+    int e;
+    DADOS tAlunos[100];
+    int nAlunos = 0;
+
+    do{
+
+    printf("\n\n*          MENU          *\n\n\n\n");
+        
+    printf("1 - Ler os dados [NUMERO E NOME]\n");
+    printf("2 - Ler os dados[NOTAS]\n");
+    printf("3 - APRESENTAR OS ESTUDANTES REGISTADOS [SEM ORDEM] \n");
+    printf("4 - Listar dados por Nome\n");
+    printf("5 - Listar dados por Numero\n");
+    printf("6 - Caclular a Media a percentagem de alunos aprovados\n");
+    printf("7 - Calcular as notas maiores que um X\n");
+    printf("8 - Calcular o numero de notas num intervalo\n");
+    //printf("9 - Calcular ");
+    printf("0- SAIR\nR: ");
+    scanf("%d", &e);
+
+    if(e==1){
+        lerNumeroENome(tAlunos,&nAlunos);
+    }else if(e==2){
+        lerNotasAlunos(tAlunos,nAlunos);
+    }else if(e==3){
+       verDadosAlunos(tAlunos,nAlunos);
+    }else if(e==4){
+        ordenarPorNome(tAlunos,nAlunos);
+    }else if(e==5){
+         ordenarPorNumero(tAlunos,nAlunos);
+    }else if(e==6){
+        mediadenotas(tAlunos,nAlunos);
+    }else if(e==7){
+        searchnotas(tAlunos, nAlunos);
+    }else if(e==8){
+        searchnotasintervalo(tAlunos, nAlunos);
+    }else if(e==0){
+     printf("A encerrar...");   
+    }else{
+        printf("OPCAO INVALIDA");
+    }
+
+
+    }while(e!=0);
+
+    return 0;
+}
+
+///////////////////////////
+////////////////////////////
+ int PrimeiraPilha() {  
+            int e;  
+            printf("////////////////////////////////////////////\n");
+            printf("\n");
+            printf("1- Exercicio 85\n");
+            printf("2- \n");
+            printf("3- \n");
+            printf("4- \n");
+            printf("5- \n");
+            printf("6- \n");
+            printf("7- \n");
+            printf("8- \n");
+            printf("9- \n");
+            
+            printf("R:");
+            printf("\n");
+            scanf("%d", &e);  
+
+            if(e==1){  
+
+           EX85();
+
+            }else if(e==2){  
+
+           
+
+            }else if(e==3){  
+        
+
+            }else if(e==4){  
+
+                fflush(stdin);  
+
+        
+
+            }else if(e==5){  
+
+          
+
+            }else if(e==6){ 
+
+         
+            }else if (e==7){ 
+             
+            }else if(e==8){
+               
+            }else if (e==9){
+                
+            }
+
+            else{  
+                printf("Opção Inválida\n");  
+            }  
+            
+            printf("////////////////////////////////////////////\n");
+            printf("\n");
+            return 0;  
+
+        }  
+
+
+
+
+
+  ///////////////////////////////////////////
+  //////////////// main  ////////////////////
+  int main(){
+            setlocale(LC_ALL, "");
+        
+            int e=0, cls;  
+            
+            while(e!=999){
+            printf("///////////////////////////////////////////////\n");
+            printf("////////////  cz's exercices  /////////////////\n");
+            printf("///////////////////////////////////////////////\n");
+            printf("\n");    
+                
+            printf("Escolha uma Pilha\n");    
+            printf("1-Pilha 1\n");
+            printf("2-Pilha 2\n");
+            printf("3-Pilha 3\n");
+            printf("4-Pilha 4\n");
+            printf("5-Pilha 5\n");
+            //printf("6-\n");
+            //printf("7-\n");
+            //printf("8-\n");
+            //printf("9-\n");
+            
+            printf("999-ENCERRAR\n");
+            
+            printf("R:");
+            
+            scanf("%d", &e);  
+
+            if(e==1){  
+            PrimeiraPilha();
+            }else if(e==2){  
+           // SegundaPilha();
+            }else if(e==3){  
+           // TerceiraPilha();
+            }else if(e==4){  
+           // QuartaPilha();
+            }else if(e==5){  
+                //QuintaPilha();
+            }else if(e==6){ 
+
+            }else if (e==7){ 
+
+            }else if(e==8){
+            
+            
+            }else if (e==9){
+                
+            }else if(e==999){
+                printf("\nA encerrar...\n");
+            }
+            else{  
+                printf("Opção Inválida\n");  
+            }             
+            
+            printf("////////////////////////////////////////////\n");    
+            }
+            
+            
+            return 0;  
+        }

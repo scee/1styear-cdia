@@ -1,0 +1,15 @@
+﻿  AulasArquitetura.cpp
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(14,2): error C4235: extensão não padrão usada: palavra-chave '__asm' sem suporte nesta arquitetura
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(15,3): error C2065: 'mov': identificador não declarado
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(15,7): error C2146: erro de sintaxe: ';' ausente antes do identificador 'eax'
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(15,7): error C2065: 'eax': identificador não declarado
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(16,3): error C2146: erro de sintaxe: ';' ausente antes do identificador 'add'
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(16,3): error C2065: 'add': identificador não declarado
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(16,7): error C2146: erro de sintaxe: ';' ausente antes do identificador 'eax'
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(16,7): error C2065: 'eax': identificador não declarado
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(17,3): error C2146: erro de sintaxe: ';' ausente antes do identificador 'mov'
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(17,3): error C2065: 'mov': identificador não declarado
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(17,7): error C2146: erro de sintaxe: ';' ausente antes do identificador 'z1'
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(17,11): error C2065: 'eax': identificador não declarado
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(18,2): error C2143: erro de sintaxe: ';' ausente antes de '}'
+C:\Users\1710344\Desktop\ARQUITETURA\AulasArquitetura\AulasArquitetura.cpp(25,2): error C4996: 'getch': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _getch. See online help for details.

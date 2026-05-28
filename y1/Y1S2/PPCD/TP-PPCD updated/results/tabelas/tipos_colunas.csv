@@ -1,0 +1,216 @@
+,Tipo
+year,int64
+country,object
+updated_at,object
+Access to electricity (% of population),float64
+"Adjusted net savings, including particulate emission damage (% of GNI)",float64
+"Adolescent fertility rate (births per 1,000 women ages 15-19)",float64
+Age dependency ratio (% of working-age population),float64
+Agricultural irrigated land (% of total agricultural land),float64
+Agricultural land (% of land area),float64
+"Agriculture, forestry, and fishing, value added (% of GDP)",float64
+"Air transport, registered carrier departures worldwide",float64
+Alternative and nuclear energy (% of total energy use),float64
+"Annual freshwater withdrawals, total (% of internal resources)",float64
+"Annual freshwater withdrawals, total (billion cubic meters)",float64
+"Annualized average growth rate in per capita real survey mean consumption or income, bottom 40% of population (%)",float64
+"Annualized average growth rate in per capita real survey mean consumption or income, total population (%)",float64
+Arable land (% of land area),float64
+Arable land (hectares per person),float64
+Bank capital to assets ratio (%),float64
+Bank nonperforming loans to total gross loans (%),float64
+"Birth rate, crude (per 1,000 people)",float64
+Births attended by skilled health staff (% of total),float64
+Broad money (% of GDP),float64
+Business extent of disclosure index (0=less disclosure to 10=more disclosure),float64
+"Cause of death, by communicable diseases and maternal, prenatal and nutrition conditions (% of total)",float64
+"Cause of death, by injury (% of total)",float64
+"Cause of death, by non-communicable diseases (% of total)",float64
+"Central government debt, total (% of GDP)",float64
+Cereal yield (kg per hectare),float64
+"Charges for the use of intellectual property, payments (BoP, current US$)",float64
+"Charges for the use of intellectual property, receipts (BoP, current US$)",float64
+"Children out of school, primary, female",float64
+"Children out of school, primary, male",float64
+"Commercial bank branches (per 100,000 adults)",float64
+Completeness of birth registration (%),float64
+Completeness of death registration with cause-of-death information (%),float64
+Container port traffic (TEU: 20 foot equivalent units),float64
+"Contraceptive prevalence, any method (% of married women ages 15-49)",float64
+Crop production index (2014-2016 = 100),float64
+"Current account balance (BoP, current US$)",float64
+"Death rate, crude (per 1,000 people)",float64
+Deposit interest rate (%),float64
+Depth of credit information index (0=low to 8=high),float64
+Diabetes prevalence (% of population ages 20 to 79),float64
+Domestic credit provided by financial sector (% of GDP),float64
+Domestic credit to private sector (% of GDP),float64
+Ease of doing business rank (1=most business-friendly regulations),float64
+Electric power consumption (kWh per capita),float64
+"Employment in agriculture, female (% of female employment) (modeled ILO estimate)",float64
+"Employment in agriculture, male (% of male employment) (modeled ILO estimate)",float64
+"Energy imports, net (% of energy use)",float64
+Energy intensity level of primary energy (MJ/$2017 PPP GDP),float64
+Energy use (kg of oil equivalent per capita),float64
+Expense (% of GDP),float64
+Exports of goods and services (% of GDP),float64
+External debt stocks (% of GNI),float64
+"External debt stocks, total (DOD, current US$)",float64
+"Fertility rate, total (births per woman)",float64
+Fertilizer consumption (kilograms per hectare of arable land),float64
+Firms that spend on R&D (% of firms),float64
+Food production index (2014-2016 = 100),float64
+"Foreign direct investment, net inflows (BoP, current US$)",float64
+Forest area (% of land area),float64
+Forest area (sq. km),float64
+Fossil fuel energy consumption (% of total),float64
+Fuel exports (% of merchandise exports),float64
+GDP (current US$),float64
+GDP growth (annual %),float64
+GDP per capita (current US$),float64
+GDP per capita growth (annual %),float64
+"GDP per capita, PPP (current international $)",float64
+GDP per person employed (constant 2021 PPP $),float64
+GDP per unit of energy use (constant 2021 PPP $ per kg of oil equivalent),float64
+"GNI per capita, Atlas method (current US$)",float64
+"GNI per capita, PPP (current international $)",float64
+"GNI, Atlas method (current US$)",float64
+"GNI, PPP (current international $)",float64
+Gini index,float64
+"Government expenditure on education, total (% of GDP)",float64
+"Government expenditure on education, total (% of government expenditure)",float64
+"Government expenditure per student, primary (% of GDP per capita)",float64
+"Government expenditure per student, secondary (% of GDP per capita)",float64
+"Government expenditure per student, tertiary (% of GDP per capita)",float64
+"Grants, excluding technical cooperation (BoP, current US$)",float64
+Gross capital formation (% of GDP),float64
+"Gross intake ratio in first grade of primary education, female (% of relevant age group)",float64
+"Gross intake ratio in first grade of primary education, male (% of relevant age group)",float64
+Gross savings (% of GDP),float64
+High-technology exports (% of manufactured exports),float64
+High-technology exports (current US$),float64
+"Hospital beds (per 1,000 people)",float64
+"Immunization, DPT (% of children ages 12-23 months)",float64
+Imports of goods and services (% of GDP),float64
+"Incidence of tuberculosis (per 100,000 people)",float64
+Income share held by highest 10%,float64
+Income share held by lowest 10%,float64
+Income share held by lowest 20%,float64
+"Industry (including construction), value added (% of GDP)",float64
+"Inflation, GDP deflator (annual %)",float64
+"Inflation, consumer prices (annual %)",float64
+"Interest rate spread (lending rate minus deposit rate, %)",float64
+Investment in energy with private participation (current US$),float64
+Investment in transport with private participation (current US$),float64
+"Labor force, female (% of total labor force)",float64
+"Labor force, total",float64
+Land area (sq. km),float64
+Land area where elevation is below 5 meters (% of total land area),float64
+Land under cereal production (hectares),float64
+Lending interest rate (%),float64
+"Life expectancy at birth, female (years)",float64
+"Life expectancy at birth, male (years)",float64
+"Life expectancy at birth, total (years)",float64
+"Listed domestic companies, total",float64
+"Literacy rate, adult female (% of females ages 15 and above)",float64
+"Literacy rate, adult male (% of males ages 15 and above)",float64
+"Literacy rate, adult total (% of people ages 15 and above)",float64
+"Literacy rate, youth female (% of females ages 15-24)",float64
+"Literacy rate, youth male (% of males ages 15-24)",float64
+"Literacy rate, youth total (% of people ages 15-24)",float64
+Logistics performance index: Overall (1=low to 5=high),float64
+Market capitalization of listed domestic companies (% of GDP),float64
+"Maternal mortality ratio (modeled estimate, per 100,000 live births)",float64
+Medium and high-tech manufacturing value added (% manufacturing value added),float64
+Mobile cellular subscriptions (per 100 people),float64
+"Mortality caused by road traffic injury (per 100,000 population)",float64
+"Mortality rate, infant (per 1,000 live births)",float64
+"Mortality rate, neonatal (per 1,000 live births)",float64
+"Mortality rate, under-5 (per 1,000 live births)",float64
+Net ODA received (% of GNI),float64
+Net ODA received (% of central government expense),float64
+Net ODA received per capita (current US$),float64
+Net migration,float64
+Net official development assistance received (current US$),float64
+New businesses registered (number),float64
+"Number of surgical procedures (per 100,000 population)",float64
+"Official exchange rate (LCU per US$, period average)",float64
+Ores and metals exports (% of merchandise exports),float64
+"PPP conversion factor, GDP (LCU per international $)",float64
+"Patent applications, residents",float64
+Permanent cropland (% of land area),float64
+"Persistence to last grade of primary, female (% of cohort)",float64
+"Persistence to last grade of primary, male (% of cohort)",float64
+"Personal remittances, received (current US$)",float64
+Population ages 0-14 (% of total population),float64
+Population ages 15-64 (% of total population),float64
+Population ages 65 and above (% of total population),float64
+Population growth (annual %),float64
+Population in urban agglomerations of more than 1 million (% of total population),float64
+Population living in slums (% of urban population),float64
+"Population, female (% of total population)",float64
+"Population, total",float64
+Poverty gap at $2.15 a day (2017 PPP) (%),float64
+Poverty headcount ratio at $2.15 a day (2017 PPP) (% of population),float64
+Poverty headcount ratio at national poverty lines (% of population),float64
+Pregnant women receiving prenatal care (%),float64
+"Prevalence of HIV, total (% of population ages 15-49)",float64
+"Prevalence of stunting, height for age (% of children under 5)",float64
+"Prevalence of underweight, weight for age (% of children under 5)",float64
+Price level ratio of PPP conversion factor (GDP) to market exchange rate,float64
+"Primary completion rate, female (% of relevant age group)",float64
+"Primary completion rate, male (% of relevant age group)",float64
+"Primary completion rate, total (% of relevant age group)",float64
+"Progression to secondary school, female (%)",float64
+"Progression to secondary school, male (%)",float64
+Public private partnerships investment in ICT (current US$),float64
+"Pupil-teacher ratio, primary",float64
+Rail lines (total route-km),float64
+Real interest rate (%),float64
+Refugee population by country or territory of origin,float64
+Renewable electricity output (% of total electricity output),float64
+Renewable energy consumption (% of total final energy consumption),float64
+Renewable internal freshwater resources per capita (cubic meters),float64
+"Renewable internal freshwater resources, total (billion cubic meters)",float64
+"Repeaters, primary, female (% of female enrollment)",float64
+"Repeaters, primary, male (% of male enrollment)",float64
+Researchers in R&D (per million people),float64
+"Revenue, excluding grants (% of GDP)",float64
+Risk of catastrophic expenditure for surgical care (% of people at risk),float64
+Risk of impoverishing expenditure for surgical care (% of people at risk),float64
+"Risk premium on lending (lending rate minus treasury bill rate, %)",float64
+Rural population,float64
+Rural population (% of total population),float64
+S&P Global Equity Indices (annual % change),float64
+"School enrollment, preprimary (% gross)",float64
+"School enrollment, primary (% gross)",float64
+"School enrollment, primary (% net)",float64
+"School enrollment, primary (gross), gender parity index (GPI)",float64
+"School enrollment, primary and secondary (gross), gender parity index (GPI)",float64
+"School enrollment, secondary (% gross)",float64
+"School enrollment, secondary (% net)",float64
+"School enrollment, tertiary (% gross)",float64
+Scientific and technical journal articles,float64
+Secure Internet servers (per 1 million people),float64
+Short-term debt (% of total reserves),float64
+"Specialist surgical workforce (per 100,000 population)",float64
+Start-up procedures to register a business (number),float64
+"Stocks traded, total value (% of GDP)",float64
+Strength of legal rights index (0=weak to 12=strong),float64
+Surface area (sq. km),float64
+"Survey mean consumption or income per capita, bottom 40% of population (2017 PPP $ per day)",float64
+"Survey mean consumption or income per capita, total population (2017 PPP $ per day)",float64
+Tax revenue (% of GDP),float64
+"Technical cooperation grants (BoP, current US$)",float64
+Technicians in R&D (per million people),float64
+Terrestrial and marine protected areas (% of total territorial area),float64
+Time required to get electricity (days),float64
+Time required to start a business (days),float64
+"Total debt service (% of exports of goods, services and primary income)",float64
+Total natural resources rents (% of GDP),float64
+"Total reserves (includes gold, current US$)",float64
+Total tax and contribution rate (% of profit),float64
+Trained teachers in primary education (% of total teachers),float64
+"Unemployment, female (% of female labor force) (modeled ILO estimate)",float64
+"Unemployment, male (% of male labor force) (modeled ILO estimate)",float64
+"Unemployment, total (% of total labor force) (modeled ILO estimate)",float64

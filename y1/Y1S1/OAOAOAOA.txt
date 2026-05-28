@@ -1,0 +1,17 @@
+
+
+listar dps as atividades  agrupando de acordo às Às idades (por ex dos 0 aos 05 praticam [podem praticar tal, tal e tal ], dos 05 aos 7 praticam tal tal e tal, dos 7 aos 11, dos 11 aos 13m dos 13 aos 16, dos 16 aos 19, dos 19 aos 35, dos 35 aos 55, dos 55 aos 75, dos 85 aos 95)
+
+funcionários fazem login e são os que podem fazer as alterações 
+
+os participantes podem ver as atividades a que estão canidatados e as suas datas 
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+Antes que n aceites mais linhas, vamos dividir o código em diferentes ficheiros
+
+-funcoes.py - onde teremos as funcoes que criamos agr
+
+-migrarJSON.py - onde faremos a interações do código com um ficheiro JSON para guardar os dados (falaremos mais sobre isso dps)
+
+-migrarDB - onde faremos as interações do código com um ficheiro .db pra guardar os dados também (falaremos mais sobre isso dps)
+
+-menu.py (ou __init__.py) - só pra rodar o menu e deixar o código mais limpo

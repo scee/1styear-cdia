@@ -1,0 +1,33 @@
+import json
+import os
+
+# Caminho base para os ficheiros JSON
+BASE_PATH = "GestaoDeDados"
+
+
+# Função para guardar dados em um ficheiro JSON
+def guardar_dados_em_json(dados, nome_ficheiro):
+    if not os.path.exists(BASE_PATH):
+        os.makedirs(BASE_PATH)  # Cria o diretório se não existir
+
+    caminho_completo = os.path.join(BASE_PATH, f"{nome_ficheiro}.json")
+    try:
+        with open(caminho_completo, "w", encoding="utf-8") as file:
+            json.dump(dados, file, ensure_ascii=False, indent=4)
+        print(f"Dados salvos com sucesso em {caminho_completo}!")
+    except Exception as e:
+        print(f"Erro ao guardar os dados: {e}")
+        
+# Função pra carregar os dados guardados
+def carregar_dados_de_json(nome_ficheiro):
+    caminho_completo = os.path.join(BASE_PATH, f"{nome_ficheiro}.json")
+    print(f"Tentando carregar ficheiro: {caminho_completo}")  # Debug
+    if os.path.exists(caminho_completo):
+        try:
+            with open(caminho_completo, "r", encoding="utf-8") as ficheiro:
+                return json.load(ficheiro)
+        except Exception as e:
+            print(f"Erro ao carregar os dados de {caminho_completo}: {e}")
+    else:
+        print(f"Ficheiro '{caminho_completo}' não encontrado. Retornando estrutura vazia.")
+    return {} if "atividades_participantes" in nome_ficheiro else []

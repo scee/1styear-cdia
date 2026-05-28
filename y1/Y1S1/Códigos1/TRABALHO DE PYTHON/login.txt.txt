@@ -1,0 +1,47 @@
+import os
+import subprocess
+
+# Dicionário para armazenar os funcionários
+funcionarios = {
+    "admin": {"pwd": "1488", "lvl": 0}  # Exemplo do admin, com nível 0
+}
+
+
+# Função para autenticar o login do administrador
+def autenticar_admin():
+    print("-" * 10, " Autenticação ", "-" * 10)
+    user = input("User: ").strip()
+    pwd = input("Pwd: ").strip()
+
+    # Verificar se o usuário e senha correspondem ao admin
+    if user in funcionarios and funcionarios[user]["pwd"] == pwd and funcionarios[user]["lvl"] == 0:
+        print("Login bem-sucedido!")
+        return True
+    else:
+        print("Credenciais inválidas. Tente novamente.")
+        return False
+
+
+# Função para limpar o terminal (dependendo do sistema operacional)
+def limpar_terminal():
+    os.system("cls" if os.name == "nt" else "clear")
+
+
+# Função principal do script de login
+def main():
+    while True:
+        if autenticar_admin():  # Verifica se o login foi bem-sucedido
+            limpar_terminal()  # Limpa o terminal após o login
+            print("Redirecionando para o sistema de gestão...")
+
+            # Chama o script sys.py
+            subprocess.run(["python", "sys.py"])  # ou ["python3", "sys.py"] dependendo do seu sistema
+
+            break  # Sai do loop após o sistema ser chamado
+        else:
+            print("Tentando novamente...")
+
+
+# Exemplo de execução
+if __name__ == "__main__":
+    main()

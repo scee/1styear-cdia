@@ -1,0 +1,14 @@
+DATASETS
+https://huggingface.co/  -- ISTO AQUI TEM A VER COM DATASETS EM GERAL, APPARENTLY.  [ https://huggingface.co/datasets ]
+
+MNIST DATASET -
+
+Mnist é um tipo de DATASET. Pra usarmos estes datasets, podemos criar os nossos próprios OU encontrar alguns já prontos.
+
+por exemplo MNIST DATASET MODEL, tipo "MNIST DATASET FASHION"
+
+(e pro caso: https://www.tensorflow.org/datasets/catalog/fashion_mnist?hl=pt , https://www.kaggle.com/datasets/zalando-research/fashionmnist, https://github.com/zalandoresearch/fashion-mnist )
+
+Ou pra escrita manual: MNIST HANDWRITTEN : https://github.com/cvdfoundation/mnist
+
+etc

@@ -1,0 +1,136 @@
+#include <stdlib.h>
+#include <stdio.h>  
+#include <math.h>
+#include <string.h>
+#include <locale.h>
+#include <time.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+int excercicioMTARIZES(){
+
+
+    int  n=0, matriz[8][8];
+
+    while(n <1 || n > 8) {
+        printf("dimensão da matriz: ");
+        scanf("%d",&n);
+    }
+
+    //int ma[n][n];
+    
+    printf("\nInsira os valores da matriz:\n");
+
+    for (int i=0; i<n; i++) {
+        for (int j=0; j<n; j++) {
+            
+            printf("Valor [%d][%d]: ", i, j);
+            scanf("%d", &matriz[i][j]);
+            if (matriz[i][j] < -50 || matriz[i][j] > 100) 
+            {
+                printf("Valor inválido. Insira um valor entre -50 e 100: ");
+                scanf("%d", &matriz[i][j]);
+            }
+            
+        }
+    }
+    
+
+    printf("\nMatriz:\n");
+    for (int i=0; i<n; i++) {
+        for (int j=0; j<n; j++) {
+            printf("%3d ", matriz[i][j]);
+        }
+        printf("\n");
+    }
+ 
+    printf("\n");
+
+    printf("\nMatriz Pretendida:\n");
+    for (int i=0 ; i<n; i++) {
+        for (int j=n-1; j>-1; j--) {
+
+            printf("%3d ", matriz[i][j]);
+        
+        }
+        printf("\n");
+    }
+
+    int k=0;
+    int vetorsuperior[8];
+    for (int i=0; i<n; i++) {
+        for (int j=i; j<n; j++) {
+            vetorsuperior[k] = matriz[i][j];
+            k++;
+        }
+    }
+    printf("\nVetor da Matriz Triangular::\n");
+    for (int i=0; i<k; i++) {
+        printf("%3d ", vetorsuperior[i]);
+      
+    }
+
+    int vetorsoma[8]={0};
+    printf("Vetor Soma das linhas:\n");
+    for (int i=0; i<n; i++) {
+        for (int j=0; j<n; j++) {
+           vetorsoma[i] += matriz[i][j];
+        }
+        
+    }
+
+    for (int i=0; i<n; i++){
+         for (int j=0; j<n; j++) {
+            printf("%3d ", matriz[i][j]);
+        }
+        printf("=  %3d ", vetorsoma[i]);
+       printf("\n");
+    }
+
+    
+
+    return 0;
+
+}
+
+typedef struct{
+
+    char dia[3];
+    char mes[3];
+    int ano;
+
+}DATADENASCIMENTO;
+
+typedef struct {
+    char nome[50];
+    char telemovel [10];
+    //int idade;
+    DATADENASCIMENTO dataNascimento;
+
+}PESSOA;
+
+int lerpessoas(PESSOA pessoas[], int n){
+
+    for(int i=0; i<n; i++){
+        
+        printf("Nome: ");
+        gets(pessoas[i].nome);Joao
+       
+        printf("Telemovel: ");
+        gets(pessoas[i].telemovel);
+      
+        printf("Data de Nascimento (dd/mm/aaaa): ");
+        scanf("%s/%s/%d", pessoas[i].dataNascimento.dia, pessoas[i].dataNascimento.mes, &pessoas[i].dataNascimento.ano);
+
+    }
+
+}
+
+
+int main(){
+    
+    //excercicioMTARIZES();
+    PESSOA pessoas[2];
+    lerpessoas(pessoas, 2);
+    return 0;
+}

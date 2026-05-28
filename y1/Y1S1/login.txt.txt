@@ -1,0 +1,158 @@
+# Dicionário para armazenar os funcionários
+funcionarios = {
+    "admin": {"pwd": "1488", "lvl": 0}  # Exemplo do admin, com nível 0
+}
+
+
+# Função para autenticar o login do administrador
+def autenticar_admin():
+    print("-" * 10, " Autenticação ", "-" * 10)
+    user = input("User: ").strip()
+    pwd = input("Pwd: ").strip()
+
+    # Verificar se o usuário e senha correspondem ao admin
+    if user in funcionarios and funcionarios[user]["pwd"] == pwd and funcionarios[user]["lvl"] == 0:
+        print("Login bem-sucedido!")
+        return True
+    else:
+        print("Credenciais inválidas. Tente novamente.")
+        return False
+
+
+# Função para validar se o nome de usuário e senha têm 4 dígitos
+def validar_usuario_e_senha(dado):
+    return len(dado) == 4 and dado.isdigit()
+
+
+# Função para adicionar funcionário
+def adicionar_funcionario():
+    print("\nAdicionar novo funcionário:")
+    while True:
+        user = input("Digite o nome de usuário (4 dígitos): ").strip()
+        if validar_usuario_e_senha(user):
+            break
+        else:
+            print("Erro: O nome de usuário deve ter exatamente 4 dígitos.")
+
+    while True:
+        pwd = input("Digite a senha (4 dígitos): ").strip()
+        if validar_usuario_e_senha(pwd):
+            break
+        else:
+            print("Erro: A senha deve ter exatamente 4 dígitos.")
+
+    lvl = int(input("Digite o nível de privilégio (0-admin, 1-funcionário, 2-cliente): ").strip())
+
+    # Verificar se o nível de privilégio é válido
+    if lvl not in [0, 1, 2]:
+        print("Erro: Nível de privilégio inválido.")
+        return
+
+    # Adicionar o novo funcionário ao dicionário
+    funcionarios[user] = {"pwd": pwd, "lvl": lvl}
+    print(f"Funcionário '{user}' adicionado com sucesso!")
+
+
+# Função para editar um funcionário existente
+def editar_funcionario():
+    print("\nEditar funcionário:")
+    user = input("Digite o nome de usuário do funcionário a editar: ").strip()
+
+    if user not in funcionarios:
+        print("Erro: Usuário não encontrado.")
+        return
+
+    # Editar senha ou nível de privilégio
+    print("Escolha o que deseja editar:")
+    print("1 - Senha")
+    print("2 - Nível de privilégio")
+    escolha = int(input("Digite o número da opção: ").strip())
+
+    if escolha == 1:
+        while True:
+            new_pwd = input("Digite a nova senha (4 dígitos): ").strip()
+            if validar_usuario_e_senha(new_pwd):
+                funcionarios[user]["pwd"] = new_pwd
+                print(f"Senha do usuário '{user}' atualizada com sucesso.")
+                break
+            else:
+                print("Erro: A senha deve ter exatamente 4 dígitos.")
+
+    elif escolha == 2:
+        new_lvl = int(input("Digite o novo nível de privilégio (0-admin, 1-funcionário, 2-cliente): ").strip())
+        if new_lvl not in [0, 1, 2]:
+            print("Erro: Nível de privilégio inválido.")
+            return
+        funcionarios[user]["lvl"] = new_lvl
+        print(f"Nível de privilégio do usuário '{user}' atualizado com sucesso.")
+
+    else:
+        print("Opção inválida.")
+
+
+# Função para remover um funcionário
+def remover_funcionario():
+    print("\nRemover funcionário:")
+    user = input("Digite o nome de usuário do funcionário a remover: ").strip()
+
+    if user not in funcionarios:
+        print("Erro: Usuário não encontrado.")
+        return
+
+    del funcionarios[user]
+    print(f"Funcionário '{user}' removido com sucesso.")
+
+
+# Função para listar os funcionários
+def listar_funcionarios():
+    print("\nFuncionários cadastrados:")
+    if not funcionarios:
+        print("Não há funcionários cadastrados.")
+        return
+
+    for user, dados in funcionarios.items():
+        lvl_desc = {0: "admin", 1: "funcionário", 2: "cliente"}[dados["lvl"]]
+        print(f"Usuário: {user} | Nível: {lvl_desc}")
+
+
+# Função principal do menu
+def menu():
+    while True:
+        print("-" * 10, " MENU DE ADMIN ", "-" * 10)
+        print("1 - Adicionar Funcionários")
+        print("2 - Editar Funcionários")
+        print("3 - Listar Funcionários")
+        print("4 - Remover Funcionários")
+        print("5 - Sair")
+
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "1":
+            adicionar_funcionario()
+        elif opcao == "2":
+            editar_funcionario()
+        elif opcao == "3":
+            listar_funcionarios()
+        elif opcao == "4":
+            remover_funcionario()
+        elif opcao == "5":
+            print("Saindo...")
+            break
+        else:
+            print("Opção inválida. Tente novamente.")
+
+
+# Função principal que inicia o sistema
+def main():
+    while True:
+        if autenticar_admin():  # Verifica se o login foi bem-sucedido
+            menu()  # Se o login for válido, abre o menu
+            break  # Sai do loop após o menu ser usado
+        else:
+            pass
+            ##print("Tentando novamente...")
+
+
+# Exemplo de execução
+if __name__ == "__main__":
+    main()

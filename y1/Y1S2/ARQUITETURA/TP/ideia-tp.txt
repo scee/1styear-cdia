@@ -1,0 +1,43 @@
+ideia:
+
+float complexosA[] = {1,2, 3,4, 5,6, 7,8}; // 4 complexos
+float complexosB[] = {8,7, 6,5, 4,3, 2,1};
+
+float reaisA[4], reaisB[4], imgsA[4], imgsB[4];
+float reaisR[4], imgsR[4];
+float complexosR[8];
+
+// Extrair apartes reais
+for (int i = 0; i < 4; i++) {
+    reaisA[i] = complexosA[2*i];
+    reaisB[i] = complexosB[2*i];
+    imgsA[i] = complexosA[2*i+1];
+    imgsB[i] = complexosB[2*i+1];
+}
+
+// a parte da soma simples 
+__asm {
+    mov     eax, reaisA
+    mov     ebx, reaisB
+    mov     ecx, reaisR
+
+    movups  xmm0, [eax]
+    movups  xmm1, [ebx]
+    addps   xmm0, xmm1
+    movups  [ecx], xmm0
+
+    mov     eax, imgsA
+    mov     ebx, imgsB
+    mov     ecx, imgsR
+
+    movups  xmm0, [eax]
+    movups  xmm1, [ebx]
+    addps   xmm0, xmm1
+    movups  [ecx], xmm0
+}
+
+// Recombinar
+for (int i = 0; i < 4; i++) {
+    complexosR[2*i]   = reaisR[i];
+    complexosR[2*i+1] = imgsR[i];
+}

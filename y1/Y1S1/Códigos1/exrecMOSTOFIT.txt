@@ -1,0 +1,67 @@
+#include <stdio.h>  
+#include <math.h>
+#include <string.h>
+#include <locale.h>
+#include <time.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+typedef struct
+{
+    
+    float raiz1;
+    float raiz2;
+    int discriminante;
+
+}EQ2GRAU;
+
+
+EQ2GRAU fresolvente(float a, float b, float c){
+   
+    float delta;
+
+    EQ2GRAU solucao;
+
+    float raiz1, raiz2, discriminante;
+
+
+    delta = (b*b) - (4*a*c);
+
+    if ( delta > 0 ){
+        
+        solucao.raiz1 = ( (-b) + sqrt( (b*b) - (4*a*c) ) ) / (2*a);
+        solucao.raiz2 = ( (-b) - sqrt( (b*b) - (4*a*c) ) ) / (2*a);
+        solucao.discriminante=1;
+
+        //printf("Discriminante: %f", delta);
+        //printf("\n1a Raiz (solucao) : %f", raiz1);
+        //printf("\n2a Raiz (solucao) : %f", raiz2);
+
+    }else if( delta  == 0 ){
+        //printf("As solucoes da equacao sao repetidas");
+
+        solucao.raiz1 = ( (-b) + sqrt( (b*b) - (4*a*c) ) ) / (2*a);
+        solucao.raiz2 = ( (-b) - sqrt( (b*b) - (4*a*c) ) ) / (2*a);
+        solucao.discriminante=0;
+
+        //printf("\nRaiz (solucao) : %f", raiz1);
+
+    }else if ( delta == -1 ){
+        printf("\nNTS");
+        solucao.raiz1 =0;
+        solucao.raiz2 =0;
+        
+        solucao.discriminante= -1;
+        //return delta;
+    }
+
+    return solucao;
+    
+}
+
+
+int main(){
+
+
+    return 0;
+}

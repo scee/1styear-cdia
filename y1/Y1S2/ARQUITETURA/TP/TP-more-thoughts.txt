@@ -1,0 +1,26 @@
+QUESTION: SERÁ QUE O PREENCHIMENTO/CONVERSÃO TEM DE SER EM ASSEMBLY ??
+Other questions i had: https://chatgpt.com/share/68374435-1bc4-800e-9b90-b25b3701cb91
+
+Passos:
+
+1-Extrair partes reais:
+
+	reaisA[i] = complexosA[2*i]
+
+	reaisB[i] = complexosB[2*i]
+
+2-Extrair partes imaginárias:
+
+	imgsA[i] = complexosA[2*i + 1]
+
+	imgsB[i] = complexosB[2*i + 1]
+
+3-Somar vetorialmente com SIMD:
+
+	ADDPS entre reaisA e reaisB → reaisResultado
+
+	ADDPS entre imgsA e imgsB → imgsResultado
+
+4-Rejuntar para resultadosComplexos[]:
+
+	Alternar reais e imaginários de volta:

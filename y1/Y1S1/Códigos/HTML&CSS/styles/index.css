@@ -1,0 +1,55 @@
+body header {
+  background-color: rgb(0, 0, 0);
+}
+body main {
+  background-color: rgb(0, 0, 0);
+}
+body main .black, body main .red, body main .orange, body main .sand {
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2rem;
+  color: white;
+  height: 94vh;
+  box-shadow: inset 2px 4px 4px black;
+}
+body main .black .txt, body main .red .txt, body main .orange .txt, body main .sand .txt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8rem;
+}
+body main .black .txt .main-title, body main .red .txt .main-title, body main .orange .txt .main-title, body main .sand .txt .main-title {
+  font-weight: bolder;
+  font-size: 4rem;
+}
+body main .black .txt .main-title .oorange, body main .red .txt .main-title .oorange, body main .orange .txt .main-title .oorange, body main .sand .txt .main-title .oorange {
+  color: orangered;
+}
+body main .black .txt .main-text, body main .red .txt .main-text, body main .orange .txt .main-text, body main .sand .txt .main-text {
+  text-justify: distribute-all-lines;
+  text-align: center;
+}
+body main .black .btn, body main .red .btn, body main .orange .btn, body main .sand .btn {
+  background-color: white;
+  font-weight: bolder;
+  font-size: 2rem;
+}
+body main .black .btn:hover, body main .red .btn:hover, body main .orange .btn:hover, body main .sand .btn:hover {
+  color: orangered;
+}
+body main .black {
+  background-color: black;
+}
+body main .red {
+  background-color: rgba(122, 0, 0, 0.546);
+}
+body main .orange {
+  background-color: rgba(193, 53, 2, 0.989);
+}
+body main .sand {
+  background-color: rgb(254, 214, 178);
+}/*# sourceMappingURL=index.css.map */

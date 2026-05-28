@@ -1,0 +1,108 @@
+#include <stdlib.h>
+
+#include <stdio.h>  
+#include <math.h>
+#include <string.h>
+#include <locale.h>
+#include <time.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+#include "C:\Users\1710344\Documents\ProjectC\ficheiros\ajuda.h"
+
+char v[100];
+
+int gravar(char *nomedoficheiro, char t[100], int n){
+
+    FILE *f;
+    
+    if ((f = fopen(nomedoficheiro,"w")) == NULL){
+    printf("Error! opening file");
+    // Program exits if the file pointer returns NULL.
+    exit(1);
+    }
+
+    for(int i=0; i<n; i++ ){
+       fprintf(f,"%c",t[i]);
+    }
+    fclose(f);
+
+}
+
+int lerfile(char *nomedoficheiro, char t[100], int n){
+
+    
+
+    int letras[26];
+
+    for(int i=0; i<26; i++){
+
+        letras[i]=0;
+
+    }
+    
+    FILE *f;
+    int i=0;
+    if ((f = fopen(nomedoficheiro,"r"))==NULL){
+        return 0; // Erro
+    }
+    printf("\n");
+    while (!feof(f)){
+        t[i] = getc(f);
+        printf(" %c ", t[i]);
+    
+         if (t[i] >= 'A' && t[i] <= 'Z') {
+            letras[t[i] - 'A']++; 
+         }
+
+        i++;
+    }
+
+    printf("\n\n############################################################################\n\n");
+   
+    for(int i=0;i<26;i++){
+
+        //pct=  (letras[i] / 1000)* 100;
+
+        printf("total de %c's : %d",(i+65), letras[i]);
+        printf("\n");
+
+    }
+    printf("");
+    float pct;
+    printf("############################################################################\n");
+    for(int i=0;i<26;i++){
+
+        pct=  (letras[i] / 1000.0)* 100;
+
+        printf("Percentagem de %c's: %.2f%", i+65, pct);
+        printf("\n");
+
+    }
+    printf("");
+
+
+    return 1;
+}
+
+
+
+int main(){
+
+    FILE *f;
+    
+    for(int i=0;i<1000; i++){
+       v[i]=GeraLetraMaiuscula();
+    }
+
+    for(int i=0;i<1000; i++){
+     //printf("%c ", v[i]);
+    }
+
+    gravar("letras.txt", v, 1000);
+
+    lerfile("letras.txt", v, 1000);
+
+
+    return 0;
+}

@@ -1,0 +1,118 @@
+import datetime
+
+from unicodedata import category
+
+
+def ispeak():
+    hora = datetime.datetime.now().hour
+    if 9 <= hora < 17:
+        return True
+
+def what_season():
+    mes = datetime.datetime.now().month  # Removi o segundo `.now()`, que era desnecessário
+
+    if 3 <= mes <= 5:
+        season = "Spring"
+    elif 6 <= mes <= 8:
+        season = "Summer"
+    elif 9 <= mes <= 11:
+        season = "Autumn"
+    else:
+        season = "Winter"
+
+    return season
+
+def month_increase():
+    mes = datetime.datetime.now().month  # Removi o segundo `.now()`
+    if mes in {1, 7, 8, 12}:
+        print(f"Mes: {mes}")
+        return True
+    return False
+
+def showprice(student, vet, desconto, peak, month_inc):
+    print("\nOverview:")
+    print(f" Month Increase: {month_inc * 100 if month_inc else 0}%")
+    print(f" Student Discount: {student}$" if student else " Student Discount: 0$")
+    print(f" Vet Discount: {vet}$" if vet else " Vet Discount: 0$")
+    print(f" Peak Hour Increase: {peak * 100 if peak else 0}%")
+    print(f" Discount Code Applied: {desconto * 100 if desconto else 0}%")
+
+def format(category, initial_price, desconto, peak, month_inc, student, vet, price):
+    print("\n" + "*" * 5, "TICKET", "*" * 5)
+    print(f" Category: {category}")
+    print(f" Base Price (by Age): {initial_price}$")
+    print(f" Discount Code Applied: {desconto * 100 if desconto else 0}%")
+    print(f" Student Discount: 10$" if student else " Student Discount: 0$")
+    print(f" Vet Discount: 5$" if vet else " Vet Discount: 0$")
+    print(f" Month Increase: {month_inc * 100 if month_inc else 0}%")
+    print(f" Peak Hour Increase: {peak * 100 if peak else 0}%")
+    print(f" Purchase Date: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f" Final Price: {price}$")
+
+
+
+def temdesconto():
+    descontos = {"0008", "0306", "0205"}
+    dsc = input("If u have a discount, pls insert it rn. (if not, press enter to skip) ").strip()
+    return dsc in descontos  # Simplificação da verificação
+
+def isstudent():
+    return input("Student? [Y/N] ").strip().lower() == "y"  # Simplificação da verificação
+
+def isvet():
+    return input("VETERAN? [Y/N] ").strip().lower() == "y"  # Simplificação da verificação
+
+try:
+    age = int(input("Insert age: "))
+    if age < 0 or age > 120:
+        print("Be SeRiOuS!")
+
+    if age <= 12:
+        print(f"Initial Price: 10$")
+        price = 10
+        print(f"Final price: {price}")
+        showprice()
+
+    elif 12 < age <= 60:
+        print("\nInitial Price: 20$ \n")
+        initial_price= 20
+        price = 20
+
+        student = isstudent()
+        vet = isvet()
+        desconto = temdesconto()
+        month_inc = month_increase()
+        peak = ispeak()
+
+        if student:
+            price -= 10
+            category="Student"
+        if vet:
+            price -= 5
+            category = "Veteran"
+        if desconto:
+            price *= 0.9
+        if month_inc:
+            price *= 1.2
+        if peak:
+            price *= 1.5
+
+
+
+        print("\n")
+        format(category, initial_price, desconto, peak, month_inc, student, vet, price)
+        #showprice(student, vet, desconto, peak, month_inc)
+        ##print(f"\nFinal Price: {round(price, 2)}$")
+
+
+    elif age > 60:
+        print("Initial Price 15$")
+        price = 15
+        showprice()
+        print(f"\nFinal Price: {round(price, 2)}$")
+
+    else:
+        print("WOOPS, Error!\nPlease Be Serious!")
+
+except ValueError:
+    print("Invalid input. Please enter a valid number.")

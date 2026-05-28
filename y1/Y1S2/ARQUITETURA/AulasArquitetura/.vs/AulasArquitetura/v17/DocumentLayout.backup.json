@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\1710344\\Desktop\\ARQUITETURA\\AulasArquitetura\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B0869CE0-B403-4E28-B06D-016F2DAC127E}|AulasArquitetura.vcxproj|C:\\Users\\1710344\\Desktop\\ARQUITETURA\\AulasArquitetura\\AulasArquitetura.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{B0869CE0-B403-4E28-B06D-016F2DAC127E}|AulasArquitetura.vcxproj|solutionrelative:AulasArquitetura.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AulasArquitetura.cpp",
+              "DocumentMoniker": "C:\\Users\\1710344\\Desktop\\ARQUITETURA\\AulasArquitetura\\AulasArquitetura.cpp",
+              "RelativeDocumentMoniker": "AulasArquitetura.cpp",
+              "ToolTip": "C:\\Users\\1710344\\Desktop\\ARQUITETURA\\AulasArquitetura\\AulasArquitetura.cpp*",
+              "RelativeToolTip": "AulasArquitetura.cpp*",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAAAEkAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-05-14T08:02:38.927Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

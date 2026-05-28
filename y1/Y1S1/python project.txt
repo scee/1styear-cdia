@@ -1,0 +1,335 @@
+import os
+
+projecto  = "Gestão_Atividades_Lazer_Aventura"
+titulo = "Gestão de Atividades de Lazer e Aventura"
+listaModulos = ["Tipos de Atividades", "Locais", "Atividades","Funcionários","ValidationData","LerGravarDados","Menus"]
+opcoesBasicas = ['Adicionar','Editar','Remover','Listar','Pesquisar Nome','Pesquisar Código']
+
+if not os.path.exists(projecto):
+    os.mkdir(projecto)
+
+def GeraMenu(titulo, opcoes, no):
+    imp = "import Menus.Menus\n"
+    opcoesLista = ""
+    ifs = "if op == 0:\n\t\tbreak\n"
+    i = 0
+    for x in opcoes:
+        i = i + 1
+        x = x.replace(" ", "")
+        imp1 = "{0:s}.Menu{0:s}".format(x)
+        if x == 'Menus':
+            imp1 = "{0:s}.{0:s}".format(x)
+
+        if x not in ['Configuration','ValidationData','LerGravarDados','Menus']:
+            imp = imp + "import %s\n" % imp1
+            opcoesLista = opcoesLista + f"'{x}',"
+            ifs = ifs + f"\telif op == {i}:\n\t\t{imp1}.Menu()\n"
+    opcoesLista = opcoesLista.rstrip(',')
+    opcoesLista = f'[{opcoesLista}]'
+    return f"""
+{imp}
+while True:
+\top = Menus.Menus.Menu("{titulo}",{opcoesLista}, {no})
+\t{ifs}"""
+
+def GeraMenuModulos(titulo, opcoes, no):
+    imp = "import Menus.Menus\nimport  Configuration.Configuracao\nimport LerGravarDados.LerGravarDados as ld\nimport ValidationData.ValidacaoDados as vd\nimport ValidationData.validators_pt as vd2\n"
+    opcoesLista = ""
+    ifs = "\tif op == 0:\n\t\t\tbreak\n"
+    i = 0
+    for x in opcoes:
+        i = i + 1
+        x = x.replace(" ", "")
+        imp1 = "{0:s}".format(x)
+        imp = imp + "from %s.%s import *\n" % (m, imp1)
+        if x not in ['xConfiguracao','xValidacaoDados', 'xLerGravarDados', 'xMenus']:
+            opcoesLista = opcoesLista + f"'{x}',"
+            ifs = ifs + f"\t\telif op == {i}:\n\t\t\t{imp1}()\n"
+    opcoesLista = opcoesLista.rstrip(',')
+    opcoesLista = f'[{opcoesLista}]'
+    return f"""
+{imp}
+def Menu():
+\t while True:
+\t\top = Menus.Menus.Menu("{titulo}",{opcoesLista}, {no})
+\t{ifs}"""
+
+def GravarJSON(filename_out, dados):
+    f = open(filename_out, 'w', encoding='utf8')
+    print(dados)
+    json.dump(dados, f, ensure_ascii=False, indent=4)
+    f.close()
+
+def LerJoson(filename_in):
+    try:
+        f = open(filename_in, encoding="utf8")
+    except:
+        return {"Clubs":[],'Players': [],'Games':[]}
+    dados = json.load(f)
+    return dados
+
+class bcolors:
+    HEADER = '\033[95m'
+    OKBLUE = '\033[94m'
+    OKCYAN = '\033[96m'
+    OKGREEN = '\033[92m'
+    WARNING = '\033[93m'
+    FAIL = '\033[91m'
+    ENDC = '\033[0m'
+    BOLD = '\033[1m'
+    UNDERLINE = '\033[4m'
+    NORMAL = '\033[00m'
+
+def print2(cor, prt):
+    print(f"{cor}{prt}{bcolors.NORMAL}")
+
+def Menu(Titulo, Opcoes, np):
+    print2(bcolors.OKBLUE, "* " * 5 + Titulo + " *" * 5)
+    print()
+    for i in range(np):
+        print(i + 1, "-", Opcoes[i])
+    print("0 - Terminar")
+    while True:
+        try:
+            op = int(input("Opção?"))
+        except ValueError:
+            print("Não digitou um número inteiro!")
+            continue
+        if op >= 0 and op <= np:
+            break
+        else:
+            print("O valor deve estar entre %d e %d" % (0, np))
+    return op
+
+def Pausa(msg=''):
+    input(msg + " Prima a tecla Enter para continuar ...")
+
+def Pausa1(msg=''):
+    import keyboard
+    print(msg + " Prima qq tecla para continuar ...", end='')
+    while True:
+        if keyboard.read_key():
+            print()
+            break
+
+def EValidoNome(nome):
+    if re.search("^[A-Z][a-z]{1,10}( [A-Z][a-z]{1,10}){0,5}", nome):
+        return True
+    return False
+
+def LerNome(legenda):
+    while True:
+        nome = input(legenda)
+        if EValidoNome(nome):
+            return nome
+        else:
+            print("%s inválido" % legenda)
+    return None
+
+def EValidoNomePessoa(nome):
+    if re.search("^[A-Z][a-z]{1,10} [A-Z][a-z]{1,10}", nome):
+        return True
+    return False
+
+def LerNomePessoa(legenda):
+    while True:
+        nome = input(legenda)
+        if EValidoNomePessoa(nome):
+            return nome
+        else:
+            print("%s inválido" % legenda)
+    return None
+
+def ValidaEMail(email):
+    if re.search("^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$", email):
+        return True
+    return False
+
+def ValidaEMail2(email):
+    if re.search("^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$", email):
+        return True
+    return False
+
+def LerEMail(legenda):
+    while True:
+        e = input(legenda)
+        if ValidaEMail(e):
+            return e
+        else:
+            print("%s inválido" % legenda)
+    return e
+
+def ValidaNome(nome):
+    regex = r"[A-Z][a-z]{2,8}( [a-z]{2,3}){0,1}( [A-Z][a-z]{2,8}){1,4}"
+    matches = re.finditer(regex, nome, re.MULTILINE)
+    matchNum = 0
+    for matchNum, match in enumerate(matches):
+        matchNum = matchNum + 1
+    if matchNum == 1:
+        return True
+    else:
+        return False
+
+def ValidaSigla(sigla):
+    regex = r"[A-Z]{3,5}"
+    matches = re.finditer(regex, sigla, re.MULTILINE)
+    matchNum = 0
+    for matchNum, match in enumerate(matches):
+        matchNum = matchNum + 1
+    if matchNum == 1:
+        return True
+    else:
+        return False
+
+def LerNumeroInteiro0(msg, min, max):
+    while True:
+        n = int(input(msg))
+        if n >= min and n <= max:
+            break
+        else:
+            print("O valor deve estar entre %d e %d" % (min, max))
+    return n
+
+def LerNumeroInteiro1(msg, min, max):
+    while True:
+        try:
+            n = int(input(msg))
+        except ValueError:
+            print("Não digitou um número inteiro!")
+            continue
+        if n >= min and n <= max:
+            break
+        else:
+            print("O valor deve estar entre %d e %d" % (min, max))
+    return n
+
+def LerNumero(msg, min, max, tipo="inteiro"):
+    while True:
+        try:
+            if tipo=="inteiro":
+                n = int(input(msg))
+            else:
+                n = float(input(msg))
+        except ValueError:
+            print("Não digitou um número inteiro!")
+            continue
+        if n >= min and n <= max:
+            break
+        else:
+            print("O valor deve estar entre %d e %d" % (min, max))
+    return n
+
+def LerData(msg, min=None, max=None):
+    from datetime import datetime
+    while True:
+        data_texto = input(msg)
+        try:
+            data = datetime.strptime(data_texto, '%Y-%m-%d')
+        except ValueError:
+            print("Data inválida")
+            continue
+        c=0
+        if min == None:
+            c = 1
+        elif data >= min:
+            c = 1
+        if max == None:
+            c = c + 1
+        elif data <= max:
+            c = c + 1
+        if c != 2:
+            print("Data fora do intervalo %s e %s" % (min.strftime ("%Y-%m-%d"), max.strftime ("%Y-%m-%d")))
+        else:
+            break
+    return data
+
+def _toIntList(numstr, acceptX=0):
+    res = []
+    for i in numstr:
+        if i in string.digits:
+            res.append(ord(i) - ord("0"))
+        elif acceptX and i == "X":
+            res.append(10)
+        else:
+            raise ValueError("Not an integer: " + repr(i))
+    return res
+
+def controlNBI(nbi):
+    if len(nbi) == 8 and nbi.isdigit():
+        control = "32765432"
+        sum = 0
+        for pos in range(0, 8):
+            sum = sum + int(nbi[pos]) * int(control[pos])
+        dig = sum % 11
+        if dig != 0:
+            dig = 11 - dig
+        return dig == 0
+    return False
+
+def controlNIF(nif):
+    if len(nif) == 9 and nif.isdigit() and nif[0] in "125689":
+        sum = 0
+        for pos in range(0, 8):
+            sum = sum + int(nif[pos]) * (9 - pos)
+        dig = sum % 11
+        if dig != 0:
+            dig = 11 - dig
+        return dig == int(nif[8])
+    return False
+
+def controlNISS(niss):
+    if len(niss) == 11 and niss.isdigit():
+        table = "0 1 2 3 4 5 6 7 8 9".split()
+        sum = 0
+        for pos in range(9):
+            sum = sum + int(niss[pos]) * (len(niss) - pos)
+        dig = sum % 11
+        if dig != 0:
+            dig = 11 - dig
+        return dig == int(niss[9])
+    return False
+
+def controlNIB(nib):
+    if len(nib) == 21 and nib.isdigit():
+        table = "0 1 2 3 4 5 6 7 8 9".split()
+        sum = 0
+        for pos in range(19):
+            sum = sum + int(nib[pos]) * (len(nib) - pos)
+        dig = sum % 11
+        if dig != 0:
+            dig = 11 - dig
+        return dig == int(nib[19])
+    return False
+
+def controlIBAN(iban):
+    if len(iban) == 25 and iban.isdigit() and iban[:2] == "PT":
+        return True
+    return False
+
+def controlCreditCard(ncc):
+    sum = 0
+    alt = 0
+    for i in reversed(range(len(ncc))):
+        num = int(ncc[i])
+        if alt:
+            num = num * 2
+            if num > 9:
+                num -= 9
+        sum += num
+        alt = not alt
+    return sum % 10 == 0
+
+def controlISBN(isbn):
+    if len(isbn) == 10:
+        sum = 0
+        for pos in range(0, 9):
+            sum = sum + int(isbn[pos]) * (10 - pos)
+        dig = 11 - (sum % 11)
+        return str(dig) == isbn[9]
+    elif len(isbn) == 13:
+        sum = 0
+        for pos in range(0, 12):
+            sum = sum + int(isbn[pos]) * (1 if pos % 2 == 0 else 3)
+        dig = 10 - (sum % 10)
+        return str(dig) == isbn[12]
+    return False

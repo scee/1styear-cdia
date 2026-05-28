@@ -1,0 +1,53 @@
+#include <iostream>
+#include <cstdio>
+
+void somarSIMD(float* A, float* B, float* R, int n) {
+    __asm {
+        mov esi, A; ponteiro A
+        mov edi, B; ponteiro B
+        mov edx, R; ponteiro R
+        mov ecx, n; número total de elementos
+        shr ecx, 2; ecx = n / 4 (usando shift right pra blocos=n/4)
+
+        loop_simd:
+        cmp ecx, 0
+            je fim_simd
+
+            movups xmm0, [esi]; carrega 4 floats de A
+            movups xmm1, [edi]; carrega 4 floats de B
+            addps xmm0, xmm1; soma vetorial
+            movups[edx], xmm0; armazena resultado
+
+            add esi, 16; avança 4 floats(16 bytes)
+            add edi, 16
+            add edx, 16
+
+            dec ecx
+            jmp loop_simd
+
+            fim_simd :
+    }
+    // depois de passar por todos os blocos múltiplos de 4, tratar individualmente dos dados que faltam 
+    // depois, fazer a análise do tempo
+    
+}
+
+int main() {
+    float reaisA[] = { 15, 4, 2, 4, 6, 5, 10, 10 };
+    float reaisB[] = { 21, 33, 3, 4, 5, 78, 10, 1 };
+    float imgsA[] = { 3, 4, 8, 12, 4, 21, 26, 27 };
+    float imgsB[] = { 21, 33, 3, 4, 5, 12, 12, 2 };
+
+    int n = 8;
+
+    float reaisR[8], imgsR[8];
+
+    somarSIMD(reaisA, reaisB, reaisR, n);
+    somarSIMD(imgsA, imgsB, imgsR, n);
+
+    for (int i = 0; i < n; i++) {
+        printf("Resultado %d: %.0f + %.0fi\n", i, reaisR[i], imgsR[i]);
+    }
+
+    return 0;
+}

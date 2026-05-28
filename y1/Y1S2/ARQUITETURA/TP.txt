@@ -1,0 +1,49 @@
+#define TRIG_PIN 35
+#define ECHO_PIN 32
+
+// Pinos dos LEDs (ajusta conforme os teus)
+int ledPins[ ] = {15, 2, 0, 4, 12, 14, 27, 26};
+int numLeds = sizeof(ledPins) / sizeof(ledPins[0]);
+
+void setup() {
+  Serial.begin(115200);
+
+  // Setup do sensor
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+
+  // Setup dos LEDs
+  for (int i = 0; i < numLeds; i++) {
+    pinMode(ledPins[i], OUTPUT);
+  }
+}
+
+void loop() {
+  long duration;
+  float distance;
+
+  // Envia pulso do TRIG
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  // Lê tempo do ECHO
+  duration = pulseIn(ECHO_PIN, HIGH);
+  distance = duration * 0.034 / 2; // cm
+
+  Serial.print("Distância: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  // Mostra distância com LEDs
+  int ledsToTurnOn = map(distance, 5, 80, numLeds, 0); 
+  ledsToTurnOn = constrain(ledsToTurnOn, 0, numLeds);
+
+  for (int i = 0; i < numLeds; i++) {
+    digitalWrite(ledPins[i], i < ledsToTurnOn ? HIGH : LOW);
+  }
+
+  delay(200);
+}

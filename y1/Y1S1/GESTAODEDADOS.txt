@@ -1,0 +1,46 @@
+import json
+import os
+
+# Caminho base para os ficheiros JSON
+BASE_PATH = "GestaoDeDados"
+
+
+# Função para guardar dados em um ficheiro JSON
+def guardar_dados_em_json(dados, nome_ficheiro):
+    """
+    Salva os dados em um ficheiro JSON.
+    :param dados: Dados a serem salvos (pode ser uma lista ou dicionário).
+    :param nome_ficheiro: Nome do ficheiro JSON (sem extensão).
+    """
+    if not os.path.exists(BASE_PATH):
+        os.makedirs(BASE_PATH)  # Cria o diretório se não existir
+
+    caminho_completo = os.path.join(BASE_PATH, f"{nome_ficheiro}.json")
+    try:
+        with open(caminho_completo, "w", encoding="utf-8") as ficheiro:
+            json.dump(dados, ficheiro, ensure_ascii=False, indent=4)
+        print(f"Dados guardados com sucesso em '{caminho_completo}'.")
+    except Exception as e:
+        print(f"Erro ao guardar os dados: {e}")
+
+
+# Função para carregar dados de um ficheiro JSON
+def carregar_dados_de_json(nome_ficheiro):
+    """
+    Carrega os dados de um ficheiro JSON.
+    :param nome_ficheiro: Nome do ficheiro JSON (sem extensão).
+    :return: Dados carregados ou uma estrutura vazia (lista/dicionário).
+    """
+    caminho_completo = os.path.join(BASE_PATH, f"{nome_ficheiro}.json")
+    if os.path.exists(caminho_completo):
+        try:
+            with open(caminho_completo, "r", encoding="utf-8") as ficheiro:
+                return json.load(ficheiro)
+        except Exception as e:
+            print(f"Erro ao carregar os dados: {e}")
+    else:
+        print(f"Ficheiro '{caminho_completo}' não encontrado. Retornando estrutura vazia.")
+
+    # Retorna uma estrutura vazia dependendo do ficheiro
+    return {} if "atividades_participantes" in nome_ficheiro else []
+

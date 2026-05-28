@@ -1,0 +1,731 @@
+import os
+from datetime import datetime
+import re
+import json
+from GestaoDeDados import guardar_dados_em_json, carregar_dados_de_json
+##########################################################################
+
+#### GESTAO DE DADOS
+tipos_atividades = carregar_dados_de_json("tipos_atividades")
+participantes = carregar_dados_de_json("participantes")
+atividades_participantes = carregar_dados_de_json("atividades_participantes")
+locais = carregar_dados_de_json("locais")
+codigo_atividade_atual = len(tipos_atividades)  # Ajusta com base no número de atividades
+
+##########################################################################
+
+
+# Configurações iniciais
+projeto = "Gestão_Atividades_Lazer_Aventura"
+titulo = "Gestão de Atividades de Lazer e Aventura"
+
+if not os.path.exists(projeto):
+    os.mkdir(projeto)
+
+# Estruturas de Dados
+tipos_atividades = []  # Lista para armazenar tipos de atividades
+participantes = []  # Lista para armazenar participantes
+atividades_participantes = {}  # Dicionário para associar participantes às atividades
+locais = []  # Lista para armazenar locais
+codigo_atividade_atual = 0  # Código de identificação da atividade, começa em 0
+
+
+# Função para validar data e hora
+def validar_data_hora(data_hora_str):
+    try:
+        return datetime.strptime(data_hora_str, "%d/%m/%Y %H:%M")
+    except ValueError:
+        print("Data e hora inválidas. Use o formato DD/MM/AAAA HH:MM.")
+        return None
+
+
+# Funções para Locais
+def listar_locais():
+    if not locais:
+        print("\nNenhum local registado.")
+    else:
+        print("\nLista de Locais Disponíveis:")
+        for i, local in enumerate(locais, start=1):
+            print(f"{i}. Nome: {local['nome']} | Descrição: {local['descricao']}")
+
+
+def adicionar_local():
+    nome = input("\nDigite o nome do local: ").strip()
+    descricao = input("Digite a descrição do local: ").strip()
+    if nome and descricao:
+        local = {"nome": nome, "descricao": descricao}
+        locais.append(local)
+        print(f"Local '{nome}' adicionado com sucesso!")
+        guardar_dados_em_json(locais, "locais")
+    else:
+        print("O nome e a descrição do local não podem estar vazios.")
+
+
+def editar_local():
+    listar_locais()
+    try:
+        local_index = int(input("\nDigite o número do local que deseja editar: ")) - 1
+        if 0 <= local_index < len(locais):
+            local = locais[local_index]
+            print(f"\nLocal encontrado: {local['nome']}")
+            nome = input(f"Novo nome (deixe vazio para manter '{local['nome']}'): ").strip()
+            descricao = input(f"Nova descrição (deixe vazio para manter '{local['descricao']}'): ").strip()
+
+            if nome:
+                local['nome'] = nome
+            if descricao:
+                local['descricao'] = descricao
+
+            print(f"Local '{local['nome']}' foi atualizado com sucesso!")
+            guardar_dados_em_json(locais, "locais")
+        else:
+            print("Local não encontrado!")
+    except ValueError:
+        print("Número inválido.")
+
+
+def eliminar_local():
+    listar_locais()
+    try:
+        local_index = int(input("\nDigite o número do local que deseja eliminar: ")) - 1
+        if 0 <= local_index < len(locais):
+            local = locais[local_index]
+            confirmacao = input(f"Tem certeza que deseja eliminar o local '{local['nome']}'? (s/n): ").strip().lower()
+            if confirmacao == 's':
+                locais.pop(local_index)
+                print(f"Local '{local['nome']}' eliminado com sucesso!")
+                guardar_dados_em_json(locais, "locais")
+            else:
+                print("Operação cancelada.")
+        else:
+            print("Local não encontrado!")
+    except ValueError:
+        print("Número inválido.")
+
+
+
+# Funções para Tipos de Atividades
+def listar_atividades():
+    if not tipos_atividades:
+        print("\nNenhuma atividade registada.")
+    else:
+        print("\nLista de Tipos de Atividades:")
+        for i, atividade in enumerate(tipos_atividades, start=1):
+            data_hora_str = atividade['data_hora'].strftime("%d/%m/%Y %H:%M")
+            print(
+                f"{i}. Código: {atividade['codigo']} | Nome: {atividade['nome']} | Descrição: {atividade['descricao']} | Local: {atividade['local']} | Data e Hora: {data_hora_str}")
+
+
+def listar_atividades_por_idade():
+    faixas_etarias = {
+        "0-5": [],
+        "6-7": [],
+        "8-11": [],
+        "12-13": [],
+        "14-16": [],
+        "17-19": [],
+        "20-35": [],
+        "36-55": [],
+        "56-75": [],
+        "76-95": []
+    }
+
+    # Agrupar atividades por faixa etária
+    for atividade in tipos_atividades:
+        for participante in atividades_participantes.get(atividade['codigo'], []):
+            idade = participante['idade']
+            for faixa in faixas_etarias:
+                faixa_inicio, faixa_fim = map(int, faixa.split('-'))
+                if faixa_inicio <= idade <= faixa_fim:
+                    faixas_etarias[faixa].append(atividade['nome'])
+                    break
+
+    # Mostrar atividades agrupadas por faixa etária
+    for faixa, atividades in faixas_etarias.items():
+        print(f"\nAtividades para a faixa etária {faixa}:")
+        if atividades:
+            for atividade in atividades:
+                print(f"- {atividade}")
+        else:
+            print("Nenhuma atividade encontrada para esta faixa etária.")
+
+
+def verificar_nome_atividade(nome):
+    # Verifica se o nome da atividade já existe
+    return any(atividade['nome'].lower() == nome.lower() for atividade in tipos_atividades)
+
+
+def adicionar_atividade():
+    global codigo_atividade_atual  # Usar a variável global para incrementar o código
+
+    while True:
+        nome = input("\nDigite o nome do novo tipo de atividade: ").strip()
+        if not nome or nome.isspace():
+            print("O nome da atividade não pode ser vazio ou apenas espaços.")
+        elif verificar_nome_atividade(nome):
+            print(f"Já existe uma atividade com o nome '{nome}'. Por favor, escolha outro nome.")
+        else:
+            break
+
+    descricao = input("Digite uma descrição para a atividade: ").strip()
+
+    # Escolher o local para a atividade
+    listar_locais()
+    local_index = int(input("Escolha o número do local (ou 0 para criar novo local): "))
+    if local_index == 0:
+        adicionar_local()
+        listar_locais()
+        local_index = int(input("Escolha novamente o número do local: "))
+
+    local = locais[local_index - 1]["nome"]
+
+    while True:
+        data_hora_str = input("Digite a data e hora da atividade (DD/MM/AAAA HH:MM): ").strip()
+        data_hora = validar_data_hora(data_hora_str)
+        if data_hora:
+            break
+
+    # Gerar o código da atividade
+    codigo_atividade = codigo_atividade_atual
+    codigo_atividade_atual += 1  # Incrementa o código para a próxima atividade
+
+    atividade = {"codigo": codigo_atividade, "nome": nome, "descricao": descricao, "local": local,
+                 "data_hora": data_hora}
+    tipos_atividades.append(atividade)
+    atividades_participantes[codigo_atividade] = []  # Inicializar lista de participantes para a atividade
+    print(f"Atividade '{nome}' com código {codigo_atividade} adicionada com sucesso!")
+    guardar_dados_em_json(tipos_atividades, "tipos_atividades")
+
+
+# Funções para Editar e Eliminar Atividades
+def editar_atividade():
+    listar_atividades()
+    try:
+        codigo = int(input("\nDigite o código da atividade que deseja editar: "))
+        atividade_encontrada = next((atv for atv in tipos_atividades if atv['codigo'] == codigo), None)
+
+        if atividade_encontrada:
+            print(f"\nAtividade encontrada: {atividade_encontrada['nome']} ({atividade_encontrada['codigo']})")
+            nome = input(f"Novo nome (deixe vazio para manter '{atividade_encontrada['nome']}'): ").strip()
+            descricao = input(
+                f"Nova descrição (deixe vazio para manter '{atividade_encontrada['descricao']}'): ").strip()
+            local_index = int(
+                input(f"Escolha o número do novo local (ou 0 para manter '{atividade_encontrada['local']}'): "))
+
+            if nome:
+                atividade_encontrada['nome'] = nome
+            if descricao:
+                atividade_encontrada['descricao'] = descricao
+            if local_index != 0:
+                local = locais[local_index - 1]["nome"]
+                atividade_encontrada['local'] = local
+
+            print(f"Atividade com código {codigo} foi atualizada com sucesso!")
+            guardar_dados_em_json(tipos_atividades, "tipos_atividades")
+        else:
+            print("Atividade não encontrada!")
+    except ValueError:
+        print("Código inválido.")
+
+
+def eliminar_atividade():
+    listar_atividades()
+    try:
+        codigo = int(input("\nDigite o código da atividade que deseja eliminar: "))
+        atividade_encontrada = next((atv for atv in tipos_atividades if atv['codigo'] == codigo), None)
+
+        if atividade_encontrada:
+            confirmacao = input(
+                f"Tem certeza que deseja eliminar a atividade '{atividade_encontrada['nome']}'? (s/n): ").strip().lower()
+            if confirmacao == 's':
+                tipos_atividades.remove(atividade_encontrada)
+                atividades_participantes.pop(codigo, None)
+                print(f"Atividade com código {codigo} eliminada com sucesso!")
+                guardar_dados_em_json(tipos_atividades, "tipos_atividades")
+            else:
+                print("Operação cancelada.")
+        else:
+            print("Atividade não encontrada!")
+    except ValueError:
+        print("Código inválido.")
+
+
+# Funções para Gerir Participantes
+def listar_participantes():
+    if not participantes:
+        print("\nNenhum participante registado.")
+    else:
+        print("\nLista de Participantes:")
+        for i, participante in enumerate(participantes, start=1):
+            print(
+                f"{i}. Nome: {participante['nome']} | Idade: {participante['idade']} | Email: {participante['email']}")
+
+
+def adicionar_participante():
+    participantes = carregar_dados_de_json("participantes")
+
+    while True:
+        nome = input("\nDigite o nome completo do participante: ").strip()
+        if validar_nome(nome):
+            break
+        else:
+            print("Por favor, insira um nome válido (primeiro e último nome obrigatórios).")
+
+    idade = int(input("Digite a idade do participante: ").strip())
+
+    while True:
+        email = input("Digite o email do participante: ").strip()
+        email_existente = next((part for part in participantes if part.get("email") == email), None)
+        if not email_existente:
+            break
+        else:
+            print(f"O email '{email}' já está cadastrado para o participante '{email_existente['nome']}'.")
+
+    while True:
+        morada = input("Digite a morada do participante: ").strip()
+        if validar_morada(morada):
+            break
+        else:
+            print("Por favor, insira uma morada válida (caracteres alfanuméricos e pontuações básicas).")
+
+    while True:
+        telefone = input("Digite o número de telefone do participante: ").strip()
+        telefone_existente = next((part for part in participantes if part.get("telefone") == telefone), None)
+        if not telefone_existente:
+            break
+        else:
+            print(
+                f"O número de telefone '{telefone}' já está cadastrado para o participante '{telefone_existente['nome']}'.")
+
+    participante = {"nome": nome, "idade": idade, "email": email, "telefone": telefone, "morada": morada}
+    participantes.append(participante)
+    print(f"Participante '{nome}' adicionado com sucesso!")
+    guardar_dados_em_json(participantes, "participantes")
+
+
+def editar_participante():
+    listar_participantes()
+    try:
+        index = int(input("\nDigite o número do participante que deseja editar: ")) - 1
+        if 0 <= index < len(participantes):
+            participante = participantes[index]
+            print(f"\nParticipante encontrado: {participante['nome']}")
+            nome = input(f"Novo nome (deixe vazio para manter '{participante['nome']}'): ").strip()
+            idade = input(f"Nova idade (deixe vazio para manter '{participante['idade']}'): ").strip()
+            email = input(f"Novo email (deixe vazio para manter '{participante['email']}'): ").strip()
+
+            if nome:
+                participante['nome'] = nome
+            if idade:
+                participante['idade'] = int(idade)
+            if email:
+                participante['email'] = email
+
+            print(f"Participante '{participante['nome']}' atualizado com sucesso!")
+            guardar_dados_em_json(participantes, "participantes")
+        else:
+            print("Participante não encontrado!")
+    except ValueError:
+        print("Número inválido.")
+
+
+def eliminar_participante():
+    listar_participantes()
+    try:
+        index = int(input("\nDigite o número do participante que deseja eliminar: ")) - 1
+        if 0 <= index < len(participantes):
+            participante = participantes[index]
+            confirmacao = input(
+                f"Tem certeza que deseja eliminar o participante '{participante['nome']}'? (s/n): ").strip().lower()
+            if confirmacao == 's':
+                participantes.pop(index)
+                print(f"Participante '{participante['nome']}' eliminado com sucesso!")
+                guardar_dados_em_json(participantes, "participantes")
+            else:
+                print("Operação cancelada.")
+        else:
+            print("Participante não encontrado!")
+    except ValueError:
+        print("Número inválido.")
+
+# Validações de número, nome e email
+
+
+
+def validar_nome(nome):
+    """Valida se o nome contém pelo menos o primeiro e último nome."""
+    return bool(re.match(r"^[A-Za-zÀ-ÿ]+(?:\s[A-Za-zÀ-ÿ]+)+$", nome))
+
+def verificar_numero_valido(numero):
+    """Verifica se o número de telefone é válido de acordo com as normas portuguesas."""
+    return bool(re.match(r"^9\d{8}$", numero))
+
+def validar_email(email):
+    """Valida o formato do email."""
+    return bool(re.match(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", email))
+
+def validar_morada(morada):
+    """Verifica se a morada é válida (não vazia e com caracteres aceitáveis)."""
+    return bool(re.match(r"^[A-Za-zÀ-ÿ0-9\s,.-]+$", morada))
+
+
+
+# Função para inscrever participantes em atividades
+def inscrever_participante_em_atividade():
+    listar_atividades()
+    try:
+        codigo_atividade = int(input("\nDigite o código da atividade para inscrever um participante: "))
+        atividade = next((atv for atv in tipos_atividades if atv['codigo'] == codigo_atividade), None)
+
+        if atividade:
+            listar_participantes()
+            try:
+                index_participante = int(input("\nDigite o número do participante a ser inscrito: ")) - 1
+                if 0 <= index_participante < len(participantes):
+                    participante = participantes[index_participante]
+                    if participante not in atividades_participantes[codigo_atividade]:
+                        atividades_participantes[codigo_atividade].append(participante)
+                        print(f"Participante '{participante['nome']}' inscrito com sucesso na atividade '{atividade['nome']}'!")
+                        guardar_dados_em_json(atividades_participantes, "atividades_participantes")
+                    else:
+                        print(f"Participante '{participante['nome']}' já está inscrito na atividade '{atividade['nome']}'.")
+                else:
+                    print("Participante não encontrado.")
+            except ValueError:
+                print("Número inválido.")
+        else:
+            print("Atividade não encontrada.")
+    except ValueError:
+        print("Código inválido.")
+
+
+
+# Função para remover um participante de uma atividade
+def remover_participante_da_atividade():
+    # Solicitar o código da atividade e o nome do participante
+    codigo_atividade = int(input("Digite o código da atividade: "))
+    nome_participante = input("Digite o nome do participante a ser removido: ")
+
+    # Procurar a atividade com o código fornecido
+    for atividade in atividades_participantes:
+        if atividade["codigo_atividade"] == codigo_atividade:
+            # Encontrar o participante na lista da atividade
+            for participante in atividade["participantes"]:
+                if participante["nome"] == nome_participante:
+                    atividade["participantes"].remove(participante)
+                    guardar_dados_em_json(atividades_participantes, "atividades_participantes")  # Atualiza o arquivo
+                    print(f"Participante {nome_participante} removido da atividade {codigo_atividade}.")
+                    guardar_dados_em_json(atividades_participantes, "atividades_participantes")
+                    return
+            print(f"Participante {nome_participante} não encontrado na atividade {codigo_atividade}.")
+            return
+    print(f"Atividade com código {codigo_atividade} não encontrada.")
+
+
+# Função para listar participantes inscritos em uma atividade
+def listar_participantes_por_atividade():
+    listar_atividades()
+    try:
+        codigo_atividade = int(input("\nDigite o código da atividade para listar os participantes: "))
+        atividade = next((atv for atv in tipos_atividades if atv['codigo'] == codigo_atividade), None)
+
+        if atividade:
+            participantes_inscritos = atividades_participantes.get(codigo_atividade, [])
+            print(f"\nParticipantes inscritos na atividade '{atividade['nome']}':")
+            if participantes_inscritos:
+                for i, participante in enumerate(participantes_inscritos, start=1):
+                    print(f"{i}. Nome: {participante['nome']} | Idade: {participante['idade']} | Email: {participante['email']}")
+            else:
+                print("Nenhum participante inscrito nesta atividade.")
+        else:
+            print("Atividade não encontrada.")
+    except ValueError:
+        print("Código inválido.")
+
+# FUNÇÕES PARA PROCURAR
+
+def procurar_atividade_por_codigo():
+    try:
+        codigo_procurado = int(input("\nDigite o código da atividade que deseja procurar: "))
+        atividade_encontrada = next(
+            (atividade for atividade in tipos_atividades if atividade['codigo'] == codigo_procurado), None)
+
+        if atividade_encontrada:
+            data_hora_str = atividade_encontrada['data_hora'].strftime("%d/%m/%Y %H:%M")
+            print("\nAtividade encontrada:")
+            print(f"Código: {atividade_encontrada['codigo']}")
+            print(f"Nome: {atividade_encontrada['nome']}")
+            print(f"Local: {atividade_encontrada['local']}")
+            print(f"Data e Hora: {data_hora_str}")
+
+            editar = input("\nDeseja editar esta atividade? (s/n): ").strip().lower()
+            if editar == 's':
+                editar_atividade(atividade_encontrada)
+        else:
+            print("Nenhuma atividade encontrada com este código.")
+    except ValueError:
+        print("Código inválido. Por favor, insira um número inteiro.")
+
+def editar_atividade(atividade):
+    print("\nDeixe o campo vazio para manter o valor atual.")
+
+    novo_nome = input(f"Nome atual ({atividade['nome']}): ").strip()
+    if novo_nome:
+        atividade['nome'] = novo_nome
+
+    novo_local = input(f"Local atual ({atividade['local']}): ").strip()
+    if novo_local:
+        atividade['local'] = novo_local
+
+    try:
+        nova_data_hora = input(f"Data e Hora atual ({atividade['data_hora'].strftime('%d/%m/%Y %H:%M')}): ").strip()
+        if nova_data_hora:
+            atividade['data_hora'] = datetime.strptime(nova_data_hora, "%d/%m/%Y %H:%M")
+    except ValueError:
+        print("Formato de data/hora inválido. Exemplo esperado: 20/12/2024 18:30.")
+
+    print("\nAtividade editada com sucesso!")
+
+def procurar_atividades_por_participante():
+    listar_participantes()
+    try:
+        codigo_participante = int(input("\nDigite o número do participante para procurar suas atividades: ")) - 1
+        if 0 <= codigo_participante < len(participantes):
+            participante = participantes[codigo_participante]
+            atividades_inscritas = []
+            for codigo_atividade, inscritos in atividades_participantes.items():
+                if participante in inscritos:
+                    atividade = next((atv for atv in tipos_atividades if atv['codigo'] == codigo_atividade), None)
+                    if atividade:
+                        atividades_inscritas.append(atividade)
+
+            print(f"\nAtividades para o participante '{participante['nome']}':")
+            if atividades_inscritas:
+                for i, atividade in enumerate(atividades_inscritas, start=1):
+                    data_hora_str = atividade['data_hora'].strftime("%d/%m/%Y %H:%M")
+                    print(f"{i}. Código: {atividade['codigo']} | Nome: {atividade['nome']} | Local: {atividade['local']} | Data e Hora: {data_hora_str}")
+            else:
+                print("Nenhuma atividade encontrada para este participante.")
+        else:
+            print("Participante não encontrado.")
+    except ValueError:
+        print("Número inválido.")
+
+def procurar_participantes_por_atividade():
+    listar_atividades()
+    try:
+        codigo_atividade = int(input("\nDigite o código da atividade para procurar seus participantes: "))
+        atividade = next((atv for atv in tipos_atividades if atv['codigo'] == codigo_atividade), None)
+
+        if atividade:
+            participantes_inscritos = atividades_participantes.get(codigo_atividade, [])
+            print(f"\nParticipantes inscritos na atividade '{atividade['nome']}':")
+            if participantes_inscritos:
+                for i, participante in enumerate(participantes_inscritos, start=1):
+                    print(f"{i}. Nome: {participante['nome']} | Idade: {participante['idade']} | Email: {participante['email']}")
+            else:
+                print("Nenhum participante inscrito nesta atividade.")
+        else:
+            print("Atividade não encontrada.")
+    except ValueError:
+        print("Código inválido.")
+
+def procurar_participante_por_codigo():
+    try:
+        codigo_procurado = int(input("\nDigite o código do participante que deseja procurar: "))
+        participante_encontrado = next(
+            (participante for participante in participantes if participante['codigo'] == codigo_procurado), None)
+
+        if participante_encontrado:
+            print("\nParticipante encontrado:")
+            print(f"Código: {participante_encontrado['codigo']}")
+            print(f"Nome: {participante_encontrado['nome']}")
+            print(f"Idade: {participante_encontrado['idade']}")
+            print(f"E-mail: {participante_encontrado['email']}")
+
+            editar = input("\nDeseja editar este participante? (s/n): ").strip().lower()
+            if editar == 's':
+                editar_participante(participante_encontrado)
+        else:
+            print("Nenhum participante encontrado com este código.")
+    except ValueError:
+        print("Código inválido. Por favor, insira um número inteiro.")
+
+def editar_participante(participante):
+    print("\nDeixe o campo vazio para manter o valor atual.")
+
+    novo_nome = input(f"Nome atual ({participante['nome']}): ").strip()
+    if novo_nome:
+        participante['nome'] = novo_nome
+
+    try:
+        nova_idade = input(f"Idade atual ({participante['idade']}): ").strip()
+        if nova_idade:
+            participante['idade'] = int(nova_idade)
+    except ValueError:
+        print("Idade inválida. Deve ser um número inteiro.")
+
+    novo_email = input(f"E-mail atual ({participante['email']}): ").strip()
+    if novo_email:
+        participante['email'] = novo_email
+
+    print("\nParticipante editado com sucesso!")
+
+################################################################################################
+
+# MENU
+def menu():
+    while True:
+        print("\nMENU")
+        print("1. Adicionar Atividade")
+        print("2. Editar Atividade")
+        print("3. Eliminar Atividade")
+        print("4. Listar Atividades")
+        print("5. Listar Atividades por Faixa Etária")
+        print("6. Gerir Participantes")
+        print("7. Adicionar Local")
+        print("8. Editar Local")
+        print("9. Eliminar Local")
+        print("10. Listar Locais")
+        print("11. Inscrever Participante em Atividade")
+        print("12. Remover Participante de Atividade")
+        print("13. Listar Participantes por Atividade")
+        print("0. Sair")
+        opcao = input("\nEscolha uma opção: ").strip()
+
+        if opcao == "1":
+            adicionar_atividade()
+        elif opcao == "2":
+            editar_atividade()
+        elif opcao == "3":
+            eliminar_atividade()
+        elif opcao == "4":
+            listar_atividades()
+        elif opcao == "5":
+            listar_atividades_por_idade()
+        elif opcao == "6":
+            # Submenu para gerir os participantes
+            print("\n1. Listar Participantes")
+            print("2. Adicionar Participante")
+            print("3. Editar Participante")
+            print("4. Eliminar Participante")
+            print("5. Inscrever Participante em Atividade")
+            escolha = input("Escolha uma ação para os participantes: ").strip()
+
+            if escolha == "1":
+                listar_participantes()
+            elif escolha == "2":
+                adicionar_participante()
+            elif escolha == "3":
+                editar_participante()
+            elif escolha == "4":
+                eliminar_participante()
+            elif escolha == "5":
+                inscrever_participante_em_atividade()
+            else:
+                print("Opção inválida.")
+        elif opcao == "7":
+            adicionar_local()
+        elif opcao == "8":
+            editar_local()
+        elif opcao == "9":
+            eliminar_local()
+        elif opcao == "10":
+            listar_locais()
+        elif opcao == "11":
+            inscrever_participante_em_atividade()
+        elif opcao == "12":
+            print("Opção inválida.")
+
+def menu():
+    while True:
+        print("\nMENU")
+        print("1. Gerir Atividades")
+        print("2. Gerir Participantes")
+        print("3. Gerir Locais")
+
+        print("0. Sair")
+        opcao = input("\nEscolha uma opção: ").strip()
+
+        if opcao == "1":
+            print("1. Adicionar Atividade")
+            print("2. Editar Atividade")
+            print("3. Eliminar Atividade")
+            print("4. Listar Atividades")
+            print("5. Listar Atividades por Faixa Etária")
+            print("6. Procurar atividade por código")
+            print("7. Procurar Atividades por participante")
+            escolha = input("Escolha uma ação para as Atividades: ").strip()
+
+            if escolha == "1":
+                adicionar_atividade()
+            elif escolha == "2":
+                editar_atividade()
+            elif escolha == "3":
+                eliminar_atividade()
+            elif escolha == "4":
+                listar_atividades()
+            elif escolha == "5":
+                listar_atividades_por_idade()
+            elif escolha == "6":
+                procurar_atividade_por_codigo()
+            elif escolha == "7":
+                procurar_atividades_por_participante()
+
+
+        elif opcao == "2":
+            # Submenu para gerir os participantes
+            print("\n1. Listar Participantes")
+            print("2. Adicionar Participante")
+            print("3. Editar Participante")
+            print("4. Eliminar Participante")
+            print("5. Inscrever Participante em Atividade")
+            print("6. Procurar Participantes Por Atividade")
+            print("7. Procurar Participantes poir Código")
+            print("8. Inscrever Participante em Atividade")
+            escolha = input("Escolha uma ação para os participantes: ").strip()
+
+            if escolha == "1":
+                listar_participantes()
+            elif escolha == "2":
+                adicionar_participante()
+            elif escolha == "3":
+                editar_participante()
+            elif escolha == "4":
+                eliminar_participante()
+            elif escolha == "5":
+                inscrever_participante_em_atividade()
+            elif escolha == "6":
+                procurar_participantes_por_atividade()
+            elif escolha == "7":
+                procurar_participante_por_codigo()
+            elif opcao == "8":
+                inscrever_participante_em_atividade()
+            else:
+                print("Opção inválida.")
+
+        elif opcao== "3":
+            print("1. Adicionar Locais")
+            print("2. Editar Locais")
+            print("1. Eliminar Locais")
+            print("1. Listar Locais")
+            
+            if opcao == "1":
+                adicionar_local()
+            elif opcao == "2":
+                editar_local()
+            elif opcao == "3":
+                eliminar_local()
+            elif opcao == "4":
+                listar_locais()
+
+
+        elif opcao == "0":
+            break
+        else: 
+            print("Opção inválida.")
+
+
+# Executar o programa
+if __name__ == "__main__":
+    menu()

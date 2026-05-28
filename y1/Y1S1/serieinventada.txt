@@ -1,0 +1,31 @@
+int caluclarSerieInventada(int primeiro, int segundo, int serie[20]){
+
+    serie[0]=primeiro;
+    serie[1]=segundo;
+    for(int i=2; i<20; i++){
+
+        if ((i-1)%2==0){
+            serie[i]= serie[i-2]+serie[i-2];
+        }else{
+            serie[i]= serie[i-2]-serie[i-2];
+        }
+
+    }
+
+    for ( int i=0; i<20; i++){
+        printf(" %d ", serie[i]);
+    }
+
+    //return serie;
+}
+
+int main(){
+
+    int vetor[20];
+
+
+    printf("\n");
+    caluclarSerieInventada(1,2, vetor);
+
+    return 0;
+}

@@ -1,0 +1,98 @@
+#include <stdio.h>  
+#include <math.h>
+#include <string.h>
+#include <locale.h>
+#include <time.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+
+void lerMatriz(int mat[10][10], int linhas, int colunas){
+
+    for(int i=0; i<linhas; i++){
+
+        for(int j=0; j<colunas; j++){
+
+            printf("Valor na Posicao [%d][%d]: ", i, j);
+            scanf("%d", &mat[i][j]);
+
+        }
+
+    }
+
+}
+
+void escreveMatriz( int mat[10][10], int linhas, int colunas ){
+
+    for (int i=0; i < linhas ; i++){
+
+        for(int j=0; j<colunas; j++){
+
+            printf(" %d ", mat[i][j]);
+
+        }
+        printf("\n");
+    }
+
+}
+
+void multiplicamatrizes(int mat1[10][10], int l1, int c1, int mat2[10][10], int l2, int c2, int mat3[10][10]){
+
+    int acumula;
+
+    if( c1==l2 ){
+
+        for( int i=0; i < l1; i++){
+
+            for( int j=0; j < c2; j++ ){
+
+                acumula=0;
+
+                for( int contador = 0; contador < c1; contador++){
+
+                    acumula=acumula+mat1[i][contador] * mat2[contador][j];
+                }
+                mat3[i][j]=acumula;
+            }
+
+        }
+
+    }
+
+}
+
+int main(){
+    int mat1[10][10],mat2[10][10],mat3[10][10];
+    int l1, c1, l2, c2, l3, c3; 
+
+    printf("Numero de linhas da matriz 1: ");
+    scanf("%d", &l1);
+
+    printf("Numero de colunas da matriz 1: ");
+    scanf("%d", &c1);
+
+    printf("\n");
+    printf("Numero de linhas da matriz 2: ");
+    scanf("%d", &l2);
+
+    printf("Numero de colunas da matriz 2: ");
+    scanf("%d", &c2);
+
+    l3=l1;
+    c3=c2;
+
+    lerMatriz(mat1, l1, c1);
+    printf("\n");
+    lerMatriz(mat2, l2, c2);
+
+    multiplicamatrizes(mat1, l1, c1, mat2, l2, c2, mat3);
+
+    escreveMatriz(mat1, l1, c1);
+    printf("\n X \n");
+    escreveMatriz(mat2, l2, c2);
+    printf("\n=\n");
+    escreveMatriz(mat3, l3, c3);
+
+
+    return 0;
+}

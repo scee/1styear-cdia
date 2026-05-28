@@ -1,0 +1,35 @@
+#include <stdio.h>  
+#include <math.h>
+#include <string.h>
+#include <locale.h>
+#include <time.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+int converteStringInteiro(char s[100]){
+    
+    int v[100], contador=0, valor=0;
+    int num=0, digito, vf=0;
+
+    for(int i; i<s[i]; i++){
+
+        //if( isdigit(s[i])){
+            //v[i]=s[i];
+            //contador=contador+1;
+
+            digito = s[i] - '0';
+            num = num * 10 + digito;
+            //printf(" %d ", num);
+        //}
+
+    }
+    printf(" %d ", num);
+    return 0;
+}
+
+int main()
+{
+    converteStringInteiro("63333");
+
+    return 0;
+}

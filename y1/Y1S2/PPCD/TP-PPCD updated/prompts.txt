@@ -1,0 +1,9 @@
+Segunda, 05/05/25, próximos passos: 
+
+--pra primeira opção, podia analisar as as mesmas coisas que aparecem no relatório só que, retornar pela linha de comandos [ tipo de dataset, tipos de colunas, quantos dados tem, quantas linhas...por aí, etc], que destaque colunas categóricas, numéricas e de data, esses detalhes todos, estás a ver?
+
+--pra segunda opção, quero que gere diferentes tipos de gráficos, o utilizador pode escolher que tipo de gráfico quer (de barras, pizza, etc)
+
+--pro relatorio, ele pode só retornar o relatório e pronto.
+
+Tratemos de cada parte com cuidado, uma de cada vez

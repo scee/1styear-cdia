@@ -1,0 +1,24 @@
+#include <stdlib.h>
+
+
+#ifndef AJUDA
+    #define AJUDA
+
+     int RandomN(int min, int max){
+            return ( rand() % (max + 1 - min)) + min;
+        }
+
+    
+    int GeraLetraMaiuscula(){
+        return ( rand() % (90 + 1 - 65)) + 65;
+    }
+
+    int GeraLetraMinusula(){
+        return ( rand() % (122 + 1 - 97)) + 97;
+    }
+
+    
+
+
+
+#endif

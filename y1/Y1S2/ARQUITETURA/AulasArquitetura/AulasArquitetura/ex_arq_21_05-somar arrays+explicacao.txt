@@ -1,0 +1,33 @@
+void add_uchar_saturation_asm(unsigned char* first, unsigned char* second, unsigned char* destination, int size) {
+
+    __asm {
+        mov ecx, 0;              // ECX = 0, inicializa o índice do loop (i = 0)
+        mov esi, first;          // ESI = ponteiro para o array 'first'
+        mov edi, second;         // EDI = ponteiro para o array 'second'
+        mov edx, destination;    // EDX = ponteiro para o array 'destination'
+
+    loop_start:
+        cmp ecx, size;           // Compara o índice atual (ECX) com o tamanho (size)
+        jge loop_end;            // Se ECX >= size, termina o loop (jump para loop_end)
+
+        mov al, [esi + ecx];     // AL = byte em first[i] (carrega o i-ésimo elemento de 'first')
+        mov bl, [edi + ecx];     // BL = byte em second[i] (carrega o i-ésimo elemento de 'second')
+
+        add al, bl;              // Soma AL + BL, resultado em AL; pode afetar o carry flag (CF)
+        jc saturar;              // Se houve carry (overflow), pula para saturar (saturação em 255)
+
+        // Se não houve overflow
+        mov [edx + ecx], al;     // Armazena o resultado da soma em destination[i]
+        jmp continuar;           // Pula para continuar (incremento do índice)
+
+    saturar:
+        mov byte ptr [edx + ecx], 255; // Se overflow, armazena 255 em destination[i] (saturação)
+
+    continuar:
+        inc ecx;                 // Incrementa o índice do loop (i++)
+        jmp loop_start;          // Volta para o início do loop
+
+    loop_end:
+        // Fim do loop - retorna da função
+    }
+}

@@ -1,0 +1,41 @@
+#include <stdio.h>  
+#include <math.h>
+#include <string.h>
+#include <locale.h>
+#include <time.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+int transfere(int mat[100][100], int x, int y, int linha){
+    
+    int v[x];
+    for(int j=0; j<x;j++){
+        
+        v[j]=mat[linha][j];
+
+    }
+
+    return 0;
+}
+
+int criaVets({
+    
+})
+
+main(){
+
+    int x, y, linha;
+    printf("Numero de linhas da matriz: ");
+    scanf("%d", &x);
+    printf("Numero de colunas da matriz: ");
+    scanf("%d", &y);
+    int mat[x][y];
+
+    printf("Linha a transferir ");
+    scanf("%d", &linha);
+    //////////////////////////////////////////
+    
+    transfere (mat[100][100], x, y, linha);
+
+    return 0;
+}
